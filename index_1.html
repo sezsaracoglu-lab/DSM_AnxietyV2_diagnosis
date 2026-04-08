@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSM-5 Anxiety Disorders — Clinical Diagnostic Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --bg-card: #181612;
+  --bg-elevated: #1f1d19;
+  --bg-panel: #252320;
+  --gold: #c9a96e;
+  --gold-light: #e0c48a;
+  --gold-dim: #8a6e3e;
+  --red: #c05a5a;
+  --green: #5a9e6f;
+  --blue: #5a82b8;
+  --text: #e8e0d0;
+  --text-dim: #9a9080;
+  --text-faint: #5a5548;
+  --border: #2e2b24;
+  --border-gold: rgba(201, 169, 110, 0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.site-header .logo-mark {
+  width: 42px; height: 42px;
+  background: var(--gold);
+  color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  border-radius: 4px; flex-shrink: 0;
+}
+
+.site-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--gold);
+  font-weight: 600; letter-spacing: 0.02em;
+}
+
+.site-header p {
+  font-size: 11px; color: var(--text-dim);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 1px;
+}
+
+.header-tag {
+  margin-left: auto;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-dim);
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  padding: 4px 10px; border-radius: 3px;
+}
+
+/* ─── JUMP NAV ─── */
+.jump-nav {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: sticky;
+  top: 83px;
+  z-index: 100;
+  overflow-x: auto;
+}
+
+.jump-nav::-webkit-scrollbar { height: 0; }
+
+.jump-link {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 16px;
+  font-size: 11px; font-weight: 500;
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jump-link:hover { color: var(--text); }
+.jump-link.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.jump-tag {
+  font-size: 9px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 1px 5px; border-radius: 2px;
+}
+
+.tag-anxiety { background: rgba(90,130,184,0.2); color: #7fa8d4; }
+.tag-oc      { background: rgba(144,90,184,0.2); color: #b87fd4; }
+.tag-trauma  { background: rgba(184,90,90,0.2); color: #d47f7f; }
+
+.jump-divider {
+  width: 1px; height: 20px;
+  background: var(--border);
+  margin: 0 4px; flex-shrink: 0;
+}
+
+.jump-actions {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-faint);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 5px 11px; border-radius: 3px;
+  cursor: pointer; transition: all 0.12s;
+}
+
+.action-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+/* ─── INTRO BANNER ─── */
+.intro-banner {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding: 0 40px;
+}
+
+.intro-inner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 6px;
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 20px;
+}
+
+.intro-inner p {
+  font-size: 12.5px; color: var(--text-dim); line-height: 1.6;
+}
+
+.intro-pills {
+  display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap;
+}
+
+.intro-pill {
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--text-dim); white-space: nowrap;
+}
+
+.intro-pill.anx { background: rgba(90,130,184,0.08); border-color: rgba(90,130,184,0.3); color: #7fa8d4; }
+.intro-pill.oc  { background: rgba(144,90,184,0.08); border-color: rgba(144,90,184,0.3); color: #b87fd4; }
+.intro-pill.tr  { background: rgba(184,90,90,0.08);  border-color: rgba(184,90,90,0.3);  color: #d47f7f; }
+
+/* ─── MAIN LAYOUT ─── */
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 40px 80px;
+}
+
+/* ─── DISORDER SECTION ─── */
+.disorder-section {
+  margin-bottom: 0;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+  margin-top: 56px;
+}
+
+.disorder-section:last-child {
+  border-bottom: none;
+}
+
+/* ─── PANEL HEADER ─── */
+.panel-header { margin-bottom: 28px; }
+
+.panel-header .disorder-label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--gold-dim); margin-bottom: 6px;
+}
+
+.panel-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 600;
+  color: var(--gold); line-height: 1.2; margin-bottom: 8px;
+}
+
+.panel-header .meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+
+.meta-badge {
+  font-size: 11px; color: var(--text-dim);
+  display: flex; align-items: center; gap: 5px;
+}
+
+.meta-badge::before {
+  content: ''; width: 4px; height: 4px;
+  border-radius: 50%; background: var(--gold-dim);
+}
+
+/* ─── TWO-COL / THREE-COL ─── */
+.two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+@media (max-width: 900px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+
+/* ─── SECTION TITLE ─── */
+.section-title {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--text-faint); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ─── CARD ─── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.card.gold-accent { border-left: 3px solid var(--gold); }
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px; font-weight: 600;
+  color: var(--gold); margin-bottom: 12px;
+}
+
+/* ─── CRITERIA ─── */
+.criteria-block { margin-bottom: 12px; }
+
+.criteria-header {
+  font-size: 11px; font-weight: 600;
+  color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 8px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.criterion-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 7px 0 7px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer; transition: all 0.12s; border-radius: 3px;
+}
+
+.criterion-item:last-child { border-bottom: none; }
+.criterion-item:hover { background: rgba(201,169,110,0.05); }
+
+.criterion-item.checked .cb { background: var(--green); border-color: var(--green); }
+.criterion-item.checked .cb::after { opacity: 1; }
+.criterion-item.checked .criterion-text { color: var(--text); }
+
+.cb {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--text-faint);
+  border-radius: 3px; flex-shrink: 0; margin-top: 2px;
+  position: relative; transition: all 0.12s;
+}
+
+.cb::after {
+  content: '✓'; position: absolute;
+  top: -1px; left: 1px;
+  font-size: 11px; color: white; opacity: 0;
+  transition: opacity 0.12s; font-weight: 700;
+}
+
+.criterion-text {
+  font-size: 12.5px; color: var(--text-dim); line-height: 1.5; flex: 1;
+}
+
+.criterion-text strong { color: var(--text); font-weight: 500; }
+.criterion-text em { color: var(--gold-dim); font-style: normal; font-size: 11px; }
+
+/* ─── REQUIRED COUNTER ─── */
+.req-counter {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 4px; padding: 8px 12px; margin-top: 10px; font-size: 12px;
+}
+
+.req-counter .req-label { color: var(--text-dim); }
+.req-counter .req-count { font-weight: 600; color: var(--gold); font-size: 16px; }
+.req-counter .req-needed { color: var(--text-faint); font-size: 11px; }
+
+/* ─── DX RESULT ─── */
+.dx-result {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 6px; padding: 14px 16px; margin-top: 12px;
+  display: flex; align-items: center; gap: 12px; transition: all 0.2s;
+}
+
+.dx-result.met     { border-color: rgba(90,158,111,0.5);  background: rgba(90,158,111,0.06); }
+.dx-result.partial { border-color: rgba(201,169,110,0.4); background: rgba(201,169,110,0.05); }
+.dx-result.unmet   { border-color: var(--border); }
+
+.dx-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0; background: var(--bg-panel);
+}
+
+.dx-result.met     .dx-icon { background: rgba(90,158,111,0.15); }
+.dx-result.partial .dx-icon { background: rgba(201,169,110,0.12); }
+
+.dx-title { font-weight: 600; font-size: 13px; }
+.dx-result.met     .dx-title { color: var(--green); }
+.dx-result.partial .dx-title { color: var(--gold); }
+.dx-result.unmet   .dx-title { color: var(--text-dim); }
+
+.dx-subtitle { font-size: 11px; color: var(--text-faint); margin-top: 1px; }
+
+/* ─── SYMPTOM PILLS ─── */
+.symptom-grid {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+}
+
+.symptom-pill {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  color: var(--text-dim); font-size: 11px; padding: 4px 10px;
+  border-radius: 20px; cursor: pointer; transition: all 0.12s; user-select: none;
+}
+
+.symptom-pill:hover { border-color: var(--gold-dim); color: var(--text); }
+.symptom-pill.selected { background: rgba(201,169,110,0.12); border-color: var(--gold-dim); color: var(--gold); }
+
+.symptom-counter { font-size: 13px; font-weight: 600; color: var(--gold); margin: 8px 0; }
+
+/* ─── TREATMENT CARDS ─── */
+.tx-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden; margin-bottom: 12px;
+}
+
+.tx-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; cursor: pointer;
+  transition: background 0.12s; user-select: none;
+}
+
+.tx-header:hover { background: var(--bg-elevated); }
+
+.tx-icon {
+  width: 26px; height: 26px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+
+.tx-icon.psych  { background: rgba(90,130,184,0.15); }
+.tx-icon.pharma { background: rgba(201,169,110,0.12); }
+.tx-icon.combo  { background: rgba(90,158,111,0.12); }
+
+.tx-header h4 { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+
+.tx-badge {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 2px 7px; border-radius: 3px;
+}
+
+.badge-first   { background: rgba(90,158,111,0.15);  color: #7fc495; }
+.badge-adjunct { background: rgba(201,169,110,0.12); color: var(--gold-dim); }
+.badge-combo   { background: rgba(90,130,184,0.15);  color: #7fa8d4; }
+
+.tx-chevron {
+  color: var(--text-faint); font-size: 11px;
+  transition: transform 0.2s; margin-left: 6px;
+}
+
+.tx-card.open .tx-chevron { transform: rotate(90deg); }
+
+.tx-body {
+  display: none; padding: 0 16px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tx-card.open .tx-body { display: block; animation: fadeIn 0.15s ease; }
+
+.tx-body p, .tx-body li {
+  font-size: 12.5px; color: var(--text-dim); line-height: 1.6; margin-top: 8px;
+}
+
+.tx-body ul { padding-left: 16px; }
+.tx-body li::marker { color: var(--gold-dim); }
+
+.tx-body .step-row { display: flex; gap: 10px; margin-top: 8px; align-items: flex-start; }
+
+.step-num {
+  min-width: 22px; height: 22px;
+  background: rgba(201,169,110,0.12); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 600; color: var(--gold);
+  margin-top: 1px; flex-shrink: 0;
+}
+
+.step-text { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+.step-text strong { color: var(--text); font-weight: 500; }
+
+.alert-box {
+  background: rgba(192,90,90,0.08); border: 1px solid rgba(192,90,90,0.25);
+  border-radius: 4px; padding: 8px 12px; margin-top: 10px;
+  font-size: 12px; color: #d49090;
+}
+
+.note-box {
+  background: rgba(201,169,110,0.06); border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 4px; padding: 8px 12px; margin-top: 10px;
+  font-size: 12px; color: var(--gold-dim);
+}
+
+/* ─── TABLES ─── */
+table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
+
+th {
+  background: var(--bg-elevated); color: var(--gold-dim);
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 8px 12px; text-align: left; border: 1px solid var(--border);
+}
+
+td {
+  padding: 8px 12px; border: 1px solid var(--border);
+  color: var(--text-dim); line-height: 1.4; vertical-align: top;
+}
+
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ─── RESET BUTTON ─── */
+.reset-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-faint); font-family: 'DM Sans', sans-serif;
+  font-size: 11px; padding: 6px 14px; border-radius: 4px;
+  cursor: pointer; transition: all 0.12s; margin-top: 14px;
+}
+
+.reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header class="site-header">
+  <div class="logo-mark">Ψ</div>
+  <div>
+    <h1>DSM-5 Anxiety Disorders — Clinical Diagnostic Tool</h1>
+    <p>Davey (2021) Ch. 6 · Hooley (2021) Ch. 6 · For clinical reference only</p>
+  </div>
+  <div class="header-tag">DSM-5 · 2013</div>
+</header>
+
+<!-- ─── JUMP NAV ─── -->
+<nav class="jump-nav">
+  <a class="jump-link" href="#phobia">Specific Phobia <span class="jump-tag tag-anxiety">ANX</span></a>
+  <a class="jump-link" href="#sad">Social Anxiety <span class="jump-tag tag-anxiety">ANX</span></a>
+  <a class="jump-link" href="#panic">Panic Disorder <span class="jump-tag tag-anxiety">ANX</span></a>
+  <a class="jump-link" href="#agora">Agoraphobia <span class="jump-tag tag-anxiety">ANX</span></a>
+  <a class="jump-link" href="#gad">GAD <span class="jump-tag tag-anxiety">ANX</span></a>
+  <div class="jump-divider"></div>
+  <a class="jump-link" href="#ocd">OCD <span class="jump-tag tag-oc">OC</span></a>
+  <div class="jump-divider"></div>
+  <a class="jump-link" href="#ptsd">PTSD <span class="jump-tag tag-trauma">TR</span></a>
+  <div class="jump-actions">
+    <button class="action-btn" onclick="expandAllTx()">Expand treatments</button>
+    <button class="action-btn" onclick="clearAllChecks()">Clear all checks</button>
+  </div>
+</nav>
+
+<!-- ─── INTRO ─── -->
+<div class="intro-banner">
+  <div class="intro-inner">
+    <p><strong style="color:var(--text);">How to use:</strong> Tick criteria present in your client — verdicts update live. All disorders visible simultaneously to support differential diagnosis. Click each criterion item to mark as present.</p>
+    <div class="intro-pills">
+      <span class="intro-pill anx">5 Anxiety Disorders</span>
+      <span class="intro-pill oc">1 OC-Related</span>
+      <span class="intro-pill tr">1 Trauma-Related</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<main class="main-content">
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SPECIFIC PHOBIA                                    -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="phobia">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F40.2xx · Anxiety Disorders</div>
+    <h2>Specific Phobia</h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: 7.4%</span>
+      <span class="meta-badge">12-month: 5.5%</span>
+      <span class="meta-badge">2× more common in women</span>
+      <span class="meta-badge">Onset: childhood</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — all 6 (A–F) required</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Fear / Anxiety</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="phobia-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Disproportionate &amp; immediate fear</strong> about a specific object or situation <em>(e.g., animal, blood, heights, storms, flying)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">B · Avoidance or Endurance</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="phobia-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Phobic object/situation <strong>actively avoided</strong> or endured with intense fear or anxiety</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">C · Disproportionate</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="phobia-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Fear/anxiety <strong>out of proportion</strong> to actual danger and to the sociocultural context</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">D · Duration</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="phobia-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Persistent — typically <strong>≥ 6 months</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">E · Clinically Significant</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="phobia-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Causes clinically significant <strong>distress or impairment</strong> in social, occupational, or other important areas</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">F · Exclusion</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="phobia-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not better explained by another mental disorder <em>(e.g., OCD, PTSD, SAD)</em></div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Criteria met</span>
+        <span class="req-count" id="phobia-core-count">0</span>
+        <span class="req-needed">/ 6 required</span>
+      </div>
+      <div id="phobia-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Check all 6 criteria to confirm diagnosis</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('phobia-core','phobia-dx',6,'Specific Phobia')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Specifier — Subtype</div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Specify Phobia Subtype</h3>
+        <div class="criterion-item" onclick="toggleRadio(this,'phobia-sub')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Animal</strong> <em>(e.g., spiders, insects, dogs)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'phobia-sub')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Natural environment</strong> <em>(e.g., heights, storms, water)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'phobia-sub')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Blood-injection-injury</strong> <em>(vasovagal fainting response)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'phobia-sub')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Situational</strong> <em>(e.g., aircraft, elevators, enclosed places)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'phobia-sub')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Other</strong> <em>(e.g., choking, vomiting, costumed characters)</em></div>
+        </div>
+      </div>
+
+      <div class="section-title">Key Clinical Notes</div>
+      <div class="card">
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;">🔑 <strong style="color:var(--text);">Insight preserved:</strong> Unlike psychosis, phobic individuals typically <em>know</em> their fear is excessive but cannot override it.</p>
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;">⚠️ <strong style="color:var(--text);">Blood-injection-injury:</strong> Unique biphasic vasovagal response — initial increase in HR/BP followed by sudden drop causing fainting. Different treatment adjustments needed.</p>
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">📊 <strong style="color:var(--text);">Threshold:</strong> ~23% of adults have experienced a specific phobia-level fear, but only 7.4% meet full diagnostic criteria — impairment is the key threshold.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>One-Session Treatment (OST)</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>A single 3-hour session combining <strong>graduated in vivo exposure, modelling, and cognitive restructuring</strong> (Öst, 1997).</p>
+          <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Graduated exposure:</strong> Hierarchy of increasing intensity while therapist models approach behaviour.</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Modelling:</strong> Therapist demonstrates non-fearful interaction with feared stimulus first.</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Cognitive element:</strong> Client learns they can predict and control the stimulus.</div></div>
+          <div class="note-box">Extended via <strong>Virtual Reality</strong> for difficult-to-access stimuli (flying, extreme heights).</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>Pharmacotherapy</h4>
+          <span class="tx-badge badge-adjunct">Adjunct only</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Not generally first-line for isolated specific phobia. SSRIs may be considered for severe presentations or comorbidity.</p>
+          <div class="alert-box">Benzodiazepines risk physiological dependence and impair the inhibitory learning that makes exposure effective. Use with caution.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SOCIAL ANXIETY DISORDER                            -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="sad">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F40.10 · Anxiety Disorders</div>
+    <h2>Social Anxiety Disorder <span style="font-size:16px;color:var(--text-dim);">(SAD)</span></h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: ~4%</span>
+      <span class="meta-badge">1-year: 2.4%</span>
+      <span class="meta-badge">Onset: early–mid teens</span>
+      <span class="meta-badge">Lowest remission rate of anxiety disorders</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — all 6 (A–F) required</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Marked Fear of Social Situations</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Distinct fear of social interactions</strong>, typified by anxiety around receiving <strong>negative judgement</strong> or of giving offence to others</div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Fear of social situations where one <strong>may be scrutinised, embarrassed, or negatively evaluated</strong> <em>(e.g., conversations, meeting new people, being observed eating, performing)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">B · Provokes Fear/Anxiety</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Social situations <strong>almost always</strong> provoke fear or anxiety <em>(in children: crying, tantrums, clinging)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">C · Avoidance / Intense Endurance</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Social interactions <strong>avoided</strong> or experienced with <strong>intense fear or anxiety</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">D · Disproportionate</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Fear/anxiety <strong>out of proportion</strong> to actual threat in the sociocultural context</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">E · Duration &amp; Impairment</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Typically lasts <strong>≥ 6 months</strong> and causes significant <strong>distress or impairment</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">F · Exclusion</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="sad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not attributable to substances, medical condition, or better explained by another disorder</div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Criteria met</span>
+        <span class="req-count" id="sad-core-count">0</span>
+        <span class="req-needed">/ 6 required</span>
+      </div>
+      <div id="sad-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Check all 6 criteria to confirm diagnosis</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('sad-core','sad-dx',6,'Social Anxiety Disorder')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Maintaining Mechanisms</div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Clark &amp; Wells (1995) — Key Maintaining Factors</h3>
+        <div class="criterion-item">
+          <div class="cb" style="border-color:var(--gold-dim);background:rgba(201,169,110,0.08);"></div>
+          <div class="criterion-text"><strong style="color:var(--text);">Self-focused attention:</strong> Shifts attention inward onto own anxiety symptoms, impairing accurate social processing</div>
+        </div>
+        <div class="criterion-item">
+          <div class="cb" style="border-color:var(--gold-dim);background:rgba(201,169,110,0.08);"></div>
+          <div class="criterion-text"><strong style="color:var(--text);">Safety behaviours:</strong> Actions that prevent disconfirmation of feared outcomes <em>(e.g., gripping podium, avoiding eye contact)</em></div>
+        </div>
+        <div class="criterion-item">
+          <div class="cb" style="border-color:var(--gold-dim);background:rgba(201,169,110,0.08);"></div>
+          <div class="criterion-text"><strong style="color:var(--text);">Post-event processing:</strong> Replaying social events with focus on perceived failures</div>
+        </div>
+        <div class="criterion-item">
+          <div class="cb" style="border-color:var(--gold-dim);background:rgba(201,169,110,0.08);"></div>
+          <div class="criterion-text"><strong style="color:var(--text);">Distorted self-imagery:</strong> Internal image of self from observer perspective that appears more negative than reality</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Specifier</h3>
+        <div class="criterion-item" onclick="toggle(this)">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Performance only</strong> — fear restricted to speaking or performing in public; not other social interactions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>CBT — Clark &amp; Wells (1995) 6-Step Protocol</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Targets the four maintaining mechanisms. Superior to exposure alone (Feske &amp; Chambless, 1995).</p>
+          <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Psychoeducation:</strong> Explain maintaining factors (self-focused attention, safety behaviours, post-event processing)</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Safety behaviours:</strong> Role-play social situations, identify and systematically drop safety behaviours</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Attention shift:</strong> Train client to shift attention externally, away from internal anxiety responses</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-text"><strong>Video feedback:</strong> Modify distorted self-imagery — client typically appears far less anxious than they felt</div></div>
+          <div class="step-row"><div class="step-num">5</div><div class="step-text"><strong>Behavioural experiments:</strong> Test fears in role play situations</div></div>
+          <div class="step-row"><div class="step-num">6</div><div class="step-text"><strong>Post-event processing:</strong> Address rumination using cognitive restructuring</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>Pharmacotherapy (SSRIs)</h4>
+          <span class="tx-badge badge-adjunct">Adjunct</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>SSRIs (paroxetine, sertraline) are effective adjuncts, particularly for severe presentations or when CBT is not accessible. Response seen in 4–8 weeks.</p>
+          <div class="note-box">CBT + SSRI combination offers modest benefit over CBT alone. Discontinuation risk: symptom return is higher with medications alone versus CBT.</div>
+        </div>
+      </div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">👥</div>
+          <h4>Social Skills Training (SST)</h4>
+          <span class="tx-badge badge-adjunct">Component</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Indicated only when <strong>genuine social skills deficits</strong> are present. Consists of modelling, behavioural rehearsal, corrective feedback.</p>
+          <div class="alert-box">Not effective standalone. Many SAD sufferers have adequate skills — impairment is from anxiety and self-focus, not incompetence.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PANIC DISORDER                                     -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="panic">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F41.0 · Anxiety Disorders</div>
+    <h2>Panic Disorder</h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: 3–4%</span>
+      <span class="meta-badge">2× more common in women</span>
+      <span class="meta-badge">Onset: late adolescence/early adulthood</span>
+      <span class="meta-badge">High comorbidity with Agoraphobia</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — A + B + C + D required</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Recurrent Unexpected Panic Attacks</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="panic-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Recurrent unexpected panic attacks:</strong> abrupt surge of intense fear/discomfort peaking within minutes, with ≥ 4 of the 13 symptoms below</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">B · ≥ 1 month of persistent concern OR behaviour change</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="panic-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>B1 — Persistent concern/worry</strong> about additional panic attacks or their consequences <em>("losing control", "heart attack", "going crazy")</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="panic-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>B2 — Significant maladaptive behaviour change</strong> related to the attacks <em>(e.g., avoiding exercise, unfamiliar situations)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">C · Not Attributable to Substances / Medical Condition</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="panic-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Disturbance not attributable to physiological effects of a substance or another medical condition <em>(e.g., hyperthyroidism, cardiopulmonary disorders)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">D · Not Better Explained by Another Disorder</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="panic-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not better explained by another mental disorder <em>(e.g., panic attacks only in social situations = SAD; only re: phobic objects = Specific Phobia)</em></div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Core criteria met</span>
+        <span class="req-count" id="panic-core-count">0</span>
+        <span class="req-needed">/ 4 required (A + B1 or B2 + C + D)</span>
+      </div>
+      <div id="panic-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Check required criteria to confirm diagnosis</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('panic-core','panic-dx',4,'Panic Disorder')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Panic Attack Symptom Checklist — ≥ 4 required</div>
+      <div class="card">
+        <h3>13 Symptoms (Physical &amp; Cognitive)</h3>
+        <div class="symptom-grid" id="panic-symptoms">
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Palpitations / pounding heart</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Sweating</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Trembling or shaking</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Shortness of breath / smothering</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Feelings of choking</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Chest pain or discomfort</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Nausea / abdominal distress</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Dizziness / lightheadedness</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Chills or hot flushes</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Paraesthesias (tingling)</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Derealisation / depersonalisation</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Fear of losing control or "going crazy"</div>
+          <div class="symptom-pill" onclick="togglePill(this,'panic-pill-count',4)">Fear of dying</div>
+        </div>
+        <div class="symptom-counter" id="panic-pill-count">0 / 4 minimum selected</div>
+        <div class="note-box">⚠️ <strong>Exam trap:</strong> Attacks must be <em>unexpected</em> (not cued) to diagnose Panic Disorder. Expected cued attacks alone → consider Specific Phobia or SAD.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>CBT — Clark's Cognitive Model</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Targets catastrophic misinterpretation of bodily sensations. Highly effective — 70–90% panic-free after brief treatment.</p>
+          <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Psychoeducation:</strong> Explain the vicious cycle of panic (sensation → catastrophic misinterpretation → more anxiety → more sensation)</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Interoceptive exposure:</strong> Deliberately induce feared sensations (e.g., hyperventilation, spinning) to demonstrate they are not dangerous</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Cognitive restructuring:</strong> Challenge catastrophic beliefs about bodily sensations ("racing heart = heart attack")</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-text"><strong>In vivo exposure:</strong> Re-engage avoided situations systematically</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>Pharmacotherapy</h4>
+          <span class="tx-badge badge-adjunct">Adjunct</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p><strong>First-line:</strong> SSRIs or SNRIs — reduce panic frequency. Effect after 4–8 weeks.</p>
+          <p><strong>Short-term:</strong> Benzodiazepines may bridge initial treatment period only.</p>
+          <div class="alert-box">Long-term benzodiazepines carry dependence risk and may undermine CBT gains by preventing the learning that sensations are not dangerous.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- AGORAPHOBIA                                        -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="agora">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F40.00 · Anxiety Disorders</div>
+    <h2>Agoraphobia</h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: 1.7%</span>
+      <span class="meta-badge">2× more common in women</span>
+      <span class="meta-badge">DSM-5 change: now independent of Panic Disorder</span>
+      <span class="meta-badge">Chronic course without treatment</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — all required</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Fear/Anxiety in ≥ 2 of 5 Situations</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Using public transportation</strong> <em>(cars, buses, trains, ships, planes)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Being in open spaces</strong> <em>(parking lots, marketplaces, bridges)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Being in enclosed spaces</strong> <em>(shops, theatres, cinemas)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Standing in a line or being in a crowd</strong></div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Being outside of the home alone</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">B · Feared Due to Escape/Help Concerns</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Situations feared/avoided because of thoughts that <strong>escape might be difficult or help unavailable</strong> if panic-like symptoms occur</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">C · Almost Always Provokes Fear</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Agoraphobic situations <strong>almost always</strong> provoke fear or anxiety</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">D · Active Avoidance</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Situations <strong>actively avoided</strong>, require a companion, or are endured with intense fear/anxiety</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">E · Disproportionate</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Fear/anxiety <strong>out of proportion</strong> to actual danger posed and to sociocultural context</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">F · Duration ≥ 6 Months</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Fear, anxiety, or avoidance is <strong>persistent, typically lasting ≥ 6 months</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">G · Clinically Significant Distress/Impairment</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Causes clinically significant <strong>distress or functional impairment</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">H–I · Exclusion</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="agora-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not better attributed to another mental or medical disorder; if a medical condition is present, fear is clearly excessive</div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Criteria met</span>
+        <span class="req-count" id="agora-core-count">0</span>
+        <span class="req-needed">/ 8 required (A needs ≥2 of 5 situations)</span>
+      </div>
+      <div id="agora-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Check all criteria to confirm diagnosis</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('agora-core','agora-dx',8,'Agoraphobia')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Key Clinical Notes</div>
+      <div class="card" style="margin-bottom:16px;">
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;">🔑 <strong style="color:var(--text);">DSM-5 change:</strong> Agoraphobia is now a <em>separate diagnosis</em> from Panic Disorder. Both can co-occur but are coded independently.</p>
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;">⚠️ <strong style="color:var(--text);">Core fear:</strong> Not the situations themselves, but the belief that panic-like symptoms would occur AND escape would be impossible or humiliating.</p>
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">📊 <strong style="color:var(--text);">Severity:</strong> Can range from avoidance of specific transport → complete housebound status. In severe cases, companion-dependence becomes a safety behaviour that maintains the disorder.</p>
+      </div>
+      <div class="card">
+        <h3>Differential Diagnosis Notes</h3>
+        <div class="criterion-item">
+          <div class="cb" style="border-color:var(--gold-dim);background:rgba(201,169,110,0.08);"></div>
+          <div class="criterion-text"><strong style="color:var(--text);">vs Panic Disorder:</strong> Panic Disorder = unexpected panic attacks + subsequent anxiety about attacks. Agoraphobia = avoidance of situations due to fear of panic. Both can coexist.</div>
+        </div>
+        <div class="criterion-item">
+          <div class="cb" style="border-color:var(--gold-dim);background:rgba(201,169,110,0.08);"></div>
+          <div class="criterion-text"><strong style="color:var(--text);">vs Specific Phobia — Situational:</strong> Agoraphobia involves multiple situations; Specific Phobia typically involves one</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>CBT with In Vivo Exposure</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Graduated in vivo exposure to feared agoraphobic situations, combined with cognitive restructuring of escape/entrapment beliefs.</p>
+          <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Hierarchy construction:</strong> Client ranks situations from least to most feared</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Gradual exposure:</strong> Systematic exposure, initially with therapist, then independently</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Drop safety behaviours:</strong> Companion-dependence, exit-seeking; these maintain avoidance</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>Pharmacotherapy</h4>
+          <span class="tx-badge badge-adjunct">Adjunct</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>SSRIs reduce anticipatory anxiety and enable engagement with exposure therapy. Should be combined with CBT rather than used alone.</p>
+          <div class="alert-box">Medication alone without exposure therapy typically does not resolve agoraphobic avoidance behaviour.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- GAD                                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="gad">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F41.1 · Anxiety Disorders</div>
+    <h2>Generalised Anxiety Disorder <span style="font-size:16px;color:var(--text-dim);">(GAD)</span></h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: 5.7%</span>
+      <span class="meta-badge">12-month: 2.9%</span>
+      <span class="meta-badge">2× more common in women</span>
+      <span class="meta-badge">Highly comorbid with depression</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — A + B + C (≥3) + D + E + F required</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Excessive Anxiety and Worry</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="gad-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Excessive anxiety and worry</strong> (apprehensive expectation) about a number of events or activities, occurring <strong>more days than not for ≥ 6 months</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">B · Difficulty Controlling Worry</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="gad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Person finds it <strong>difficult to control the worry</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">D · Distress or Impairment</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="gad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Anxiety, worry, or physical symptoms cause clinically significant <strong>distress or impairment</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">E · Not Attributable to Substances / Medical Condition</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="gad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not attributable to physiological effects of a substance or medical condition <em>(e.g., hyperthyroidism)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">F · Not Better Explained by Another Disorder</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="gad-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not better explained by another mental disorder <em>(e.g., worry about panic = Panic Disorder; social embarrassment = SAD; contamination = OCD)</em></div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Core criteria met</span>
+        <span class="req-count" id="gad-core-count">0</span>
+        <span class="req-needed">/ 5 required (plus C below)</span>
+      </div>
+      <div id="gad-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Also requires ≥ 3 of 6 Criterion C symptoms below</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('gad-core','gad-dx',5,'GAD')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Criterion C — ≥ 3 of 6 Physical Symptoms required</div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Associated Symptoms <em style="font-size:11px;color:var(--text-faint);">(1 required in children)</em></h3>
+        <div class="symptom-grid" id="gad-symptoms">
+          <div class="symptom-pill" onclick="togglePill(this,'gad-pill-count',3)">Restlessness / keyed-up / on edge</div>
+          <div class="symptom-pill" onclick="togglePill(this,'gad-pill-count',3)">Easily fatigued</div>
+          <div class="symptom-pill" onclick="togglePill(this,'gad-pill-count',3)">Difficulty concentrating / mind goes blank</div>
+          <div class="symptom-pill" onclick="togglePill(this,'gad-pill-count',3)">Irritability</div>
+          <div class="symptom-pill" onclick="togglePill(this,'gad-pill-count',3)">Muscle tension</div>
+          <div class="symptom-pill" onclick="togglePill(this,'gad-pill-count',3)">Sleep disturbance (insomnia / restless sleep)</div>
+        </div>
+        <div class="symptom-counter" id="gad-pill-count">0 / 3 minimum selected</div>
+      </div>
+      <div class="card">
+        <h3>Key Clinical Notes</h3>
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;margin-bottom:8px;">🔑 <strong style="color:var(--text);">Pathological worry</strong> is the central feature — worry about <em>multiple</em> topics (not just one), excessive relative to realistic probability of the event.</p>
+        <p style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">📊 <strong style="color:var(--text);">Metacognitive model (Wells):</strong> Two types of worry — Type 1 (worrying about real-world events) and Type 2 (worry about worry itself = meta-worry). Targeting Type 2 is key.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>CBT — Worry Exposure &amp; Metacognitive Approach</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>50–60% of clients show significant improvement. Targets both the content and process of worry.</p>
+          <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Psychoeducation:</strong> Distinguish worry as a cognitive process vs. realistic problem-solving</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Worry postponement:</strong> Contain worry to a designated daily 30-minute "worry period"</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Cognitive restructuring:</strong> Challenge overestimation of probability and catastrophising</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-text"><strong>Worry exposure:</strong> Engage with worst-case scenarios to enable habituation (imagery-based)</div></div>
+          <div class="step-row"><div class="step-num">5</div><div class="step-text"><strong>Metacognitive challenge:</strong> Address beliefs about worry being useful or uncontrollable</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>Pharmacotherapy</h4>
+          <span class="tx-badge badge-adjunct">Adjunct</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p><strong>SSRIs/SNRIs:</strong> Escitalopram, paroxetine, venlafaxine — effective for symptom reduction.</p>
+          <p><strong>Buspirone:</strong> Non-addictive anxiolytic; slower onset (2–4 weeks); good tolerability.</p>
+          <div class="note-box">CBT + medication combination is not consistently superior to CBT alone for GAD. CBT preferred as relapse rates are lower at follow-up.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- OCD                                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="ocd">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F42.2 · OC-Spectrum Disorders</div>
+    <h2>Obsessive-Compulsive Disorder <span style="font-size:16px;color:var(--text-dim);">(OCD)</span></h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: 1.6–2.3%</span>
+      <span class="meta-badge">Equal sex ratio</span>
+      <span class="meta-badge">Onset: bimodal — childhood &amp; early adulthood</span>
+      <span class="meta-badge">DSM-5: moved from Anxiety → OC-Spectrum chapter</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — A + B + C + D required</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Obsessions, Compulsions, or Both</div>
+        <div class="criteria-header" style="font-size:10px;color:var(--text-faint);border:none;margin-top:-4px;">Obsessions — both A1 + A2 required</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>A1 — Recurrent, persistent thoughts, urges, or images</strong> that are experienced as intrusive and unwanted, causing marked anxiety or distress</div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>A2 — Attempts to ignore, suppress, or neutralise</strong> these thoughts/urges with another thought or action (i.e., compulsion)</div>
+        </div>
+        <div class="criteria-header" style="font-size:10px;color:var(--text-faint);border:none;margin-top:8px;">Compulsions — both C1 + C2 required</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>C1 — Repetitive behaviours or mental acts</strong> driven by rigid rules or in response to an obsession <em>(e.g., hand washing, ordering, checking, counting, praying, silently repeating words)</em></div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>C2 — Aimed at preventing or reducing distress or preventing a dreaded event</strong> — but not realistically connected or clearly excessive</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">B · Time-Consuming or Distressing</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Obsessions/compulsions are <strong>time-consuming (&gt;1 hour/day)</strong> OR cause clinically significant distress or impairment</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">C · Not Attributable to Substances / Medical</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not attributable to physiological effects of a substance or medical condition</div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">D · Not Better Explained by Another Disorder</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ocd-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not better explained by another mental disorder <em>(e.g., ritualistic behaviours in ASD; preoccupations in Body Dysmorphic Disorder; worries in GAD)</em></div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Criteria met</span>
+        <span class="req-count" id="ocd-core-count">0</span>
+        <span class="req-needed">/ 7 required</span>
+      </div>
+      <div id="ocd-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Check all criteria to confirm diagnosis</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('ocd-core','ocd-dx',7,'OCD')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Insight Specifiers</div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Specify Current Insight Level</h3>
+        <div class="criterion-item" onclick="toggleRadio(this,'ocd-insight')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Good or fair insight</strong> — recognises that OCD beliefs are definitely or probably not true</div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'ocd-insight')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Poor insight</strong> — thinks OCD beliefs are probably true</div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'ocd-insight')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Absent insight / delusional beliefs</strong> — completely convinced that OCD beliefs are true</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Tic-Related Specifier</h3>
+        <div class="criterion-item" onclick="toggle(this)">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Tic-related OCD:</strong> Current or past history of a tic disorder — responds better to augmentation with antipsychotics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>ERP — Exposure and Response Prevention</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Gold standard psychological treatment. 60–70% response rate. Key principle: break the obsession–compulsion cycle through inhibitory learning.</p>
+          <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Hierarchy construction:</strong> Build SUDS-rated (0–100) fear hierarchy</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Exposure:</strong> Deliberately trigger obsessions by confronting feared stimuli (e.g., touching a doorknob)</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Response prevention:</strong> Refrain from compulsions during and after exposure (allows anxiety to naturally habituate)</div></div>
+          <div class="note-box">Modern ERP uses <strong>inhibitory learning model</strong> — not relying on habituation alone but building new safety associations that compete with the fear response.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>SSRIs / Clomipramine</h4>
+          <span class="tx-badge badge-adjunct">Adjunct</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p><strong>SSRIs</strong> (fluoxetine, fluvoxamine, sertraline) at higher doses than for depression. Response in 8–12 weeks. Relapse on discontinuation.</p>
+          <p><strong>Clomipramine (TCA):</strong> Effective but less tolerable side-effect profile.</p>
+          <div class="note-box">ERP + SSRI combination recommended for moderate-to-severe OCD. Medication alone has higher relapse rates than ERP alone.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PTSD                                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="disorder-section" id="ptsd">
+
+  <div class="panel-header">
+    <div class="disorder-label">DSM-5 · F43.10 · Trauma- &amp; Stressor-Related Disorders</div>
+    <h2>Post-Traumatic Stress Disorder <span style="font-size:16px;color:var(--text-dim);">(PTSD)</span></h2>
+    <div class="meta">
+      <span class="meta-badge">Lifetime prevalence: 6.8%</span>
+      <span class="meta-badge">~2× more common in women</span>
+      <span class="meta-badge">Only disorder requiring an external precipitant</span>
+      <span class="meta-badge">DSM-5: moved from Anxiety → Trauma chapter</span>
+    </div>
+  </div>
+
+  <div class="section-title">DSM-5 Diagnostic Criteria — click to mark</div>
+
+  <div class="two-col">
+    <div class="card gold-accent">
+      <h3>Core Criteria — A + B(≥1) + C(≥1) + D(≥2) + E(≥2) + F + G + H</h3>
+
+      <div class="criteria-block">
+        <div class="criteria-header">A · Trauma Exposure — ≥ 1 of 4 ways</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Direct experience</strong> of actual or threatened death, serious injury, or sexual violence</div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Witnessing</strong> the event as it occurred to others</div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Learning</strong> that a traumatic event happened to a close family member or close friend</div>
+        </div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>Repeated/extreme indirect exposure</strong> to aversive details of the traumatic event <em>(e.g., first responders, not via media)</em></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">F · Duration &gt; 1 Month</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Duration of symptoms in Criteria B, C, D, and E is <strong>more than 1 month</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">G · Clinically Significant Distress/Impairment</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Disturbance causes clinically significant <strong>distress or functional impairment</strong></div>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <div class="criteria-header">H · Not Attributable to Substances / Medical</div>
+        <div class="criterion-item" onclick="toggle(this)" data-group="ptsd-core">
+          <div class="cb"></div>
+          <div class="criterion-text">Not attributable to physiological effects of a substance or another medical condition</div>
+        </div>
+      </div>
+
+      <div class="req-counter">
+        <span class="req-label">Core criteria met</span>
+        <span class="req-count" id="ptsd-core-count">0</span>
+        <span class="req-needed">/ 7 required (A–H, use symptom clusters below)</span>
+      </div>
+      <div id="ptsd-dx" class="dx-result unmet">
+        <div class="dx-icon">○</div>
+        <div>
+          <div class="dx-title">Diagnosis Threshold Not Yet Met</div>
+          <div class="dx-subtitle">Also check symptom clusters B–E below</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetGroup('ptsd-core','ptsd-dx',7,'PTSD')">↺ Reset criteria</button>
+    </div>
+
+    <div>
+      <div class="section-title">Symptom Clusters B–E</div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <h3>B — Intrusion Symptoms <em style="font-size:11px;color:var(--text-faint);">(≥ 1 required)</em></h3>
+        <div class="symptom-grid">
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-b-count',1)">Intrusive distressing memories</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-b-count',1)">Recurrent distressing dreams</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-b-count',1)">Flashbacks / dissociative reactions</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-b-count',1)">Intense psychological distress at cues</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-b-count',1)">Physiological reactions to cues</div>
+        </div>
+        <div class="symptom-counter" id="ptsd-b-count">0 / 1 minimum</div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <h3>C — Avoidance <em style="font-size:11px;color:var(--text-faint);">(≥ 1 required)</em></h3>
+        <div class="symptom-grid">
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-c-count',1)">Avoids distressing memories/thoughts/feelings</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-c-count',1)">Avoids external reminders (people, places, activities)</div>
+        </div>
+        <div class="symptom-counter" id="ptsd-c-count">0 / 1 minimum</div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <h3>D — Negative Cognitions/Mood <em style="font-size:11px;color:var(--text-faint);">(≥ 2 required)</em></h3>
+        <div class="symptom-grid">
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Inability to recall key aspects of trauma</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Negative beliefs about self/world</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Distorted blame of self/others</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Persistent negative emotions (fear, guilt, shame)</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Diminished interest in activities</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Feeling detached or estranged from others</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-d-count',2)">Inability to experience positive emotions (emotional numbing)</div>
+        </div>
+        <div class="symptom-counter" id="ptsd-d-count">0 / 2 minimum</div>
+      </div>
+
+      <div class="card">
+        <h3>E — Hyperarousal/Reactivity <em style="font-size:11px;color:var(--text-faint);">(≥ 2 required)</em></h3>
+        <div class="symptom-grid">
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-e-count',2)">Irritable/aggressive behaviour</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-e-count',2)">Reckless or self-destructive behaviour</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-e-count',2)">Hypervigilance</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-e-count',2)">Exaggerated startle response</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-e-count',2)">Concentration problems</div>
+          <div class="symptom-pill" onclick="togglePill(this,'ptsd-e-count',2)">Sleep disturbance</div>
+        </div>
+        <div class="symptom-counter" id="ptsd-e-count">0 / 2 minimum</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Evidence-Based Treatments</div>
+  <div class="two-col">
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon psych">🧠</div>
+          <h4>Trauma-Focused CBT (TF-CBT / CPT / PE)</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p><strong>Three main evidence-based forms:</strong></p>
+          <ul>
+            <li><strong>Prolonged Exposure (PE):</strong> In vivo + imaginal exposure to trauma memory; 60–80% response</li>
+            <li><strong>Cognitive Processing Therapy (CPT):</strong> Targets stuck points — distorted beliefs about the trauma and its meaning</li>
+            <li><strong>Trauma-Focused CBT:</strong> Combines exposure + cognitive restructuring; evidence-base especially strong for children</li>
+          </ul>
+          <div class="note-box">NICE guidelines: TF-CBT is first-line over pharmacotherapy for PTSD in adults and children.</div>
+        </div>
+      </div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon combo">👁</div>
+          <h4>EMDR — Eye Movement Desensitisation and Reprocessing</h4>
+          <span class="tx-badge badge-first">1st Line</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p>Bilateral stimulation (eye movements, tapping) while processing traumatic memories. Recommended by NICE and WHO. Effect comparable to TF-CBT.</p>
+          <div class="note-box">Debate continues about whether eye movements are the active ingredient vs. just another form of imaginal exposure with distraction.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tx-card">
+        <div class="tx-header" onclick="toggleTx(this)">
+          <div class="tx-icon pharma">💊</div>
+          <h4>Pharmacotherapy</h4>
+          <span class="tx-badge badge-adjunct">Adjunct</span>
+          <span class="tx-chevron">▶</span>
+        </div>
+        <div class="tx-body">
+          <p><strong>SSRIs</strong> (sertraline, paroxetine) — FDA-approved for PTSD. Reduce hyperarousal, intrusions, avoidance. Second-line to psychotherapy.</p>
+          <p><strong>Prazosin:</strong> Alpha-blocker that can reduce trauma nightmares.</p>
+          <div class="alert-box">Benzodiazepines are NOT recommended for PTSD — evidence of harm; may interfere with fear extinction and worsen long-term outcomes.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Specifiers</h3>
+        <div class="criterion-item" onclick="toggleRadio(this,'ptsd-spec')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>With dissociative symptoms:</strong> Depersonalisation or derealisation</div>
+        </div>
+        <div class="criterion-item" onclick="toggleRadio(this,'ptsd-spec')">
+          <div class="cb"></div>
+          <div class="criterion-text"><strong>With delayed expression:</strong> Full criteria not met until ≥ 6 months after the event (though onset may be immediate)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer style="background:var(--bg-card);border-top:1px solid var(--border);padding:16px 40px;text-align:center;">
+  <p style="font-size:11px;color:var(--text-faint);">DSM-5-TR (APA 2022) · Davey (2021) Chapter 6 · Hooley (2021) Chapter 6 — Anxiety &amp; Stressor-Related Disorders &nbsp;|&nbsp; sezsaracoglu-lab.github.io · Print: Ctrl+P / Cmd+P</p>
+</footer>
+
+<script>
+/* ─── CHECKBOX TOGGLE ─── */
+function toggle(item) {
+  item.classList.toggle('checked');
+  const group = item.dataset.group;
+  if (group) updateCounter(group);
+}
+
+function updateCounter(group) {
+  const items   = document.querySelectorAll(`[data-group="${group}"]`);
+  const checked = document.querySelectorAll(`[data-group="${group}"].checked`);
+  const countEl = document.getElementById(`${group}-count`);
+  const dxEl    = document.getElementById(`${group.replace('-core','')}-dx`);
+
+  if (countEl) countEl.textContent = checked.length;
+  if (dxEl) {
+    const required = parseInt(dxEl.closest('.card')?.querySelector('.req-needed')?.textContent) ||
+                     parseInt(document.querySelector(`#${group}-count`)?.nextSibling?.textContent) || 99;
+    updateDx(dxEl, checked.length, items.length, group);
+  }
+}
+
+function updateDx(dxEl, met, total, group) {
+  const neededEl = dxEl.previousElementSibling?.querySelector('.req-needed');
+  const required = neededEl ? parseInt(neededEl.textContent) : total;
+
+  dxEl.classList.remove('met','partial','unmet');
+  const iconEl  = dxEl.querySelector('.dx-icon');
+  const titleEl = dxEl.querySelector('.dx-title');
+  const subEl   = dxEl.querySelector('.dx-subtitle');
+
+  // Get disorder name from group id
+  const nameMap = {
+    'phobia-core': 'Specific Phobia',
+    'sad-core':    'Social Anxiety Disorder',
+    'panic-core':  'Panic Disorder',
+    'agora-core':  'Agoraphobia',
+    'gad-core':    'GAD',
+    'ocd-core':    'OCD',
+    'ptsd-core':   'PTSD'
+  };
+  const name = nameMap[group] || 'Disorder';
+
+  if (met >= required) {
+    dxEl.classList.add('met');
+    iconEl.textContent  = '✓';
+    titleEl.textContent = `Criteria Met — Diagnosis: ${name}`;
+    subEl.textContent   = `${met}/${required} criteria checked. Confirm with clinical judgment.`;
+  } else if (met > 0) {
+    dxEl.classList.add('partial');
+    iconEl.textContent  = '◑';
+    titleEl.textContent = 'Partially Met';
+    subEl.textContent   = `${met}/${required} criteria checked — ${required - met} more required.`;
+  } else {
+    dxEl.classList.add('unmet');
+    iconEl.textContent  = '○';
+    titleEl.textContent = 'Diagnosis Threshold Not Yet Met';
+    subEl.textContent   = `Check criteria to begin assessment.`;
+  }
+}
+
+/* ─── RADIO-STYLE SELECT ─── */
+function toggleRadio(item, group) {
+  const allInGroup = document.querySelectorAll(`[onclick="toggleRadio(this,'${group}')"]`);
+  const wasChecked = item.classList.contains('checked');
+  allInGroup.forEach(i => i.classList.remove('checked'));
+  if (!wasChecked) item.classList.add('checked');
+}
+
+/* ─── TREATMENT ACCORDION ─── */
+function toggleTx(header) {
+  header.closest('.tx-card').classList.toggle('open');
+}
+
+/* ─── SYMPTOM PILLS ─── */
+function togglePill(pill, counterId, min) {
+  pill.classList.toggle('selected');
+  const parent  = pill.closest('.symptom-grid') || pill.parentElement;
+  const pills   = parent ? parent.querySelectorAll('.symptom-pill') : [];
+  const countEl = document.getElementById(counterId);
+
+  let count = 0;
+  pills.forEach(p => { if (p.classList.contains('selected')) count++; });
+
+  if (countEl) {
+    countEl.textContent = `${count} / ${min} minimum selected`;
+    countEl.style.color = count >= min ? 'var(--green)' : 'var(--gold)';
+  }
+}
+
+/* ─── RESET GROUP ─── */
+function resetGroup(group, dxId, required, name) {
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(i => i.classList.remove('checked'));
+  const countEl = document.getElementById(`${group}-count`);
+  if (countEl) countEl.textContent = '0';
+  const dxEl = document.getElementById(dxId);
+  if (dxEl) {
+    dxEl.classList.remove('met','partial');
+    dxEl.classList.add('unmet');
+    dxEl.querySelector('.dx-icon').textContent  = '○';
+    dxEl.querySelector('.dx-title').textContent = 'Diagnosis Threshold Not Yet Met';
+    dxEl.querySelector('.dx-subtitle').textContent = `Check criteria to begin assessment.`;
+  }
+}
+
+/* ─── EXPAND ALL TREATMENTS ─── */
+function expandAllTx() {
+  document.querySelectorAll('.tx-card:not(.open)').forEach(card => card.classList.add('open'));
+}
+
+/* ─── CLEAR ALL CHECKS ─── */
+function clearAllChecks() {
+  document.querySelectorAll('.criterion-item.checked').forEach(i => i.classList.remove('checked'));
+  document.querySelectorAll('.symptom-pill.selected').forEach(p => p.classList.remove('selected'));
+
+  // Reset all counters
+  document.querySelectorAll('.req-count').forEach(el => el.textContent = '0');
+  document.querySelectorAll('.symptom-counter').forEach(el => {
+    const parts = el.textContent.split('/');
+    el.textContent = `0 / ${parts[1]?.trim() || ''}`;
+    el.style.color = '';
+  });
+  // Reset all dx results
+  document.querySelectorAll('.dx-result').forEach(dxEl => {
+    dxEl.classList.remove('met','partial');
+    dxEl.classList.add('unmet');
+    dxEl.querySelector('.dx-icon').textContent  = '○';
+    dxEl.querySelector('.dx-title').textContent = 'Diagnosis Threshold Not Yet Met';
+    dxEl.querySelector('.dx-subtitle').textContent = 'Check criteria to begin assessment.';
+  });
+}
+
+/* ─── SMOOTH SCROLL / JUMP NAV ACTIVE STATE ─── */
+document.querySelectorAll('.jump-link[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const sections = document.querySelectorAll('.disorder-section');
+const navLinks = document.querySelectorAll('.jump-link[href^="#"]');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const activeLink = document.querySelector(`.jump-link[href="#${entry.target.id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+/* ─── Wire up counters on page load ─── */
+const groups = ['phobia-core','sad-core','panic-core','agora-core','gad-core','ocd-core','ptsd-core'];
+groups.forEach(g => {
+  document.querySelectorAll(`[data-group="${g}"]`).forEach(item => {
+    const orig = item.getAttribute('onclick');
+    if (!orig || orig === `toggle(this)`) {
+      item.setAttribute('onclick', 'toggle(this)');
+    }
+  });
+});
+</script>
+</body>
+</html>
